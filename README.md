@@ -10,22 +10,7 @@ npm install pilot-sdk
 const { Pilot } = require('pilot-sdk');
 
 const pilot = new Pilot('pk_your_api_key');
-await pilot.send('prod_errors', 'Deploy failed on server 3');
+await pilot.send('prod-errors', '[error] db connection failed');
 ```
 
-## Error handling
-
-```js
-const { Pilot, AuthError, RateLimitError, PaymentRequiredError, PilotError } = require('pilot-sdk');
-
-const pilot = new Pilot('pk_your_api_key');
-
-try {
-  await pilot.send('prod_errors', 'Deploy failed');
-} catch (e) {
-  if (e instanceof AuthError) console.error('Invalid API key');
-  else if (e instanceof RateLimitError) console.error('Slow down');
-  else if (e instanceof PaymentRequiredError) console.error('Upgrade required');
-  else if (e instanceof PilotError) console.error(`Error ${e.statusCode}: ${e.message}`);
-}
-```
+`send()` throws an `Error` on failure with the API error message.
