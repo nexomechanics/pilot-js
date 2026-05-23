@@ -1,0 +1,15 @@
+{
+  "name": "pilot-sdk",
+  "version": "0.1.0",
+  "description": "JavaScript SDK for the Pilot notification relay API",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://tools.nexomechanics.com/pilot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexomechanics/pilot-js.git"
+  },
+  "keywords": ["pilot", "notifications", "relay", "telegram"]
+}
